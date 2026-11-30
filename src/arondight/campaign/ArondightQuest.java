@@ -164,8 +164,7 @@ public class ArondightQuest {
 
 	public static void ensureReclaimerBridge() {
 		if (!mem(M1_DONE) || mem(M2_DONE)) return;
-		if (Global.getSector().getMemoryWithoutUpdate().get("$arondight_rec_ref")
-				instanceof ArondightReclaimerMission) {
+		if (reclaimerMissionLive()) {
 			return;
 		}
 		for (EveryFrameScript script : Global.getSector().getScripts()) {
@@ -174,6 +173,12 @@ public class ArondightQuest {
 		ArondightReclaimerWaitScript again = new ArondightReclaimerWaitScript();
 		Global.getSector().addScript(again);
 		ArondightSignalIntel.onLoomWin(again);
+	}
+
+	public static boolean reclaimerMissionLive() {
+		return Global.getSector() != null
+				&& Global.getSector().getMemoryWithoutUpdate().get("$arondight_rec_ref")
+						instanceof ArondightReclaimerMission;
 	}
 
 	public static boolean mem(String flag) {

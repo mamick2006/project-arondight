@@ -73,6 +73,7 @@
 		"console_nodes_many":"%s woven nodes",
 		"console_nodes_each":"%s woven nodes, %s each",
 		"console_sealed_band":"Specializations are sealed until the Reclaimer is destroyed.",
+		"console_sealed_band_intel":"Check the intel screen.",
 		"console_block_budget":"Invested story points are capped at %s + your level. Requires level %s.",
 		"console_block_budget_max":"Invested story points are capped at %s + your level. You have reached the level cap.",
 		"console_invest_cap":"Invested story points are capped at %s + your level.",

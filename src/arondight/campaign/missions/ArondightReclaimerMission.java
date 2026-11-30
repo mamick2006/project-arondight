@@ -154,6 +154,7 @@ public class ArondightReclaimerMission extends HubMissionWithSearch {
 	public static void hardenEscort(CampaignFleetAPI fleet) {
 		if (fleet == null) return;
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORED_BY_OTHER_FLEETS, true);
+		NoEvadeStrategicModule.install(fleet);
 	}
 
 	protected void dressRelay() {

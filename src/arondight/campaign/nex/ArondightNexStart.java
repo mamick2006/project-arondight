@@ -19,6 +19,7 @@ import com.fs.starfarer.api.impl.campaign.rulecmd.newgame.NGCAddStartingShipsByF
 import exerelin.campaign.ExerelinSetupData;
 import exerelin.campaign.PlayerFactionStore;
 import exerelin.campaign.customstart.CustomStart;
+import exerelin.utilities.ModPluginEventListener;
 
 import arondight.ArondightIds;
 import arondight.campaign.ArondightQuest;
@@ -70,10 +71,48 @@ public class ArondightNexStart extends CustomStart {
             return;
         }
         ArondightQuest.isolateFrameVariant(frame);
-        frame.setShipName("Arondight");
         ArondightQuest.completeMission1(frame, null);
         ArondightWeave.apply(frame);
         fleet.getFleetData().setSyncNeeded();
         fleet.getFleetData().syncIfNeeded();
+        Global.getSector().getListenerManager().addListener(new NameFrame(frame), true);
+    }
+
+    private static final class NameFrame implements ModPluginEventListener {
+        private final FleetMemberAPI frame;
+
+        NameFrame(FleetMemberAPI frame) {
+            this.frame = frame;
+        }
+
+        @Override
+        public void onNewGameAfterTimePass() {
+            frame.setShipName("Arondight");
+            Global.getSector().getListenerManager().removeListener(this);
+        }
+
+        @Override
+        public void onGameLoad(boolean newGame) {
+        }
+
+        @Override
+        public void beforeGameSave() {
+        }
+
+        @Override
+        public void afterGameSave() {
+        }
+
+        @Override
+        public void onGameSaveFailed() {
+        }
+
+        @Override
+        public void onNewGameAfterProcGen() {
+        }
+
+        @Override
+        public void onNewGameAfterEconomyLoad() {
+        }
     }
 }

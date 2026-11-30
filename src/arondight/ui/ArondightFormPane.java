@@ -19,6 +19,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 
 import arondight.ArondightIds;
 import arondight.ArondightStrings;
+import arondight.campaign.ArondightQuest;
 import arondight.form.ArondightTransformer;
 import arondight.state.ArondightState;
 import arondight.util.ArondightLog;
@@ -107,8 +108,11 @@ public final class ArondightFormPane {
           new ArondightDimLayer(ArondightDimLayer.SEALED));
       pane.addComponent(ground).inTL(f.gridX, f.sealedY());
       TooltipMakerAPI line = pane.createUIElement(f.gridW, ArondightFrame.SEALED_H, false);
-      LabelAPI sentence = line.addPara(ArondightStrings.console("console_sealed_band"),
-          ArondightUi.warn(), 2f);
+      String sealed = ArondightStrings.console("console_sealed_band");
+      if (ArondightQuest.reclaimerMissionLive()) {
+        sealed += " " + ArondightStrings.console("console_sealed_band_intel");
+      }
+      LabelAPI sentence = line.addPara(sealed, ArondightUi.warn(), 2f);
       sentence.setAlignment(Alignment.MID);
       pane.addUIElement(line).inTL(f.gridX, f.sealedY());
     }

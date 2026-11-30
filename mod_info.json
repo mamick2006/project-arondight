@@ -3,9 +3,9 @@
   "name": "Project Arondight",
   "author": "Mamick",
   "utility": "false",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A mech super-frigate and surrounding missions. Spoilers for [THREAT].",
-  "gameVersion": "0.98.5a-RC5",
+  "gameVersion": "0.98.5a-RC9",
   "jars": [
     "jars/ProjectArondight.jar"
   ],

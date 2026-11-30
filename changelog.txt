@@ -1,3 +1,11 @@
+v2.0.1
+Save compatible. Can be added to existing saves.
+
+- Fixed the quarantine watch running away.
+- Fixed the burned salvor refusing to give his mission.
+- Fixed the Nexerelin start renaming the mech.
+- Sealed specializations now say to check the intel screen.
+
 v2.0.0
 Not save compatible with previous versions of the mod. Can be added to existing saves.
 

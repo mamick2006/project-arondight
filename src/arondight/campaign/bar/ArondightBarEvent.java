@@ -45,7 +45,8 @@ public class ArondightBarEvent extends BaseBarEvent {
 	@Override
 	public boolean shouldShowAtMarket(MarketAPI market) {
 		return !ArondightQuest.mem(ArondightQuest.QUEST_ACCEPTED)
-				&& !ArondightQuest.mem(ArondightQuest.SALVOR_DECLINED);
+				&& !ArondightQuest.mem(ArondightQuest.SALVOR_DECLINED)
+				&& ArondightLoomMission.canBeGivenAt(market);
 	}
 
 	@Override
